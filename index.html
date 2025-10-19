@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Calculator App</title>
+  <style>
+    body{font-family:Arial;background:#0f172a;color:white;display:flex;justify-content:center;align-items:center;height:100vh}
+    .calc{background:#1e293b;padding:20px;border-radius:16px;box-shadow:0 0 15px #0ea5e9}
+    input{width:240px;height:40px;font-size:1.2rem;margin-bottom:10px;text-align:right;border:none;border-radius:8px;padding:5px}
+    button{width:55px;height:55px;margin:3px;font-size:1rem;border:none;border-radius:8px;background:#0ea5e9;color:white;cursor:pointer}
+    button:hover{background:#38bdf8}
+  </style>
+</head>
+<body>
+  <div class="calc">
+    <input id="display" readonly>
+    <div id="buttons"></div>
+  </div>
+  <script>
+    const display=document.getElementById("display");
+    const buttons="789/456*123-0.=+".split("");
+    const div=document.getElementById("buttons");
+    buttons.forEach(b=>{
+      const btn=document.createElement("button");
+      btn.textContent=b;
+      btn.onclick=()=>display.value=b==="="?eval(display.value):display.value+=b;
+      div.append(btn);
+    });
+  </script>
+</body>
+</html>
